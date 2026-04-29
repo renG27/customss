@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_picking_type_form_barcode_custom" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.barcode.custom</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='show_operations']" position="after">
+                <field name="show_in_barcode_dashboard" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_barcode_picking_kanban_view" model="ir.ui.view">
+        <field name="name">stock.picking.barcode.kanban</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" create="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="scheduled_date"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <a type="object" name="action_open_barcode_scanner_direct" class="text-decoration-none text-reset w-100 d-block">
+                            
+                            <div class="oe_kanban_global_click border-success border-start border-4 shadow-sm">
+                                <div class="o_kanban_record_top mb8">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title h3 text-dark">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <span class="badge rounded-pill text-bg-success">Ready to Scan</span>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left text-muted fw-bold">
+                                        <i class="fa fa-user me-1"/> <field name="partner_id"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right text-danger">
+                                        <i class="fa fa-clock-o me-1"/> <field name="scheduled_date" widget="date"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_stock_barcodes_read_picking_form_clean_decimal" model="ir.ui.view">
+        <field name="name">stock.barcodes.read.picking.form.clean.decimal</field>
+        <field name="model">wiz.stock.barcodes.read.picking</field>
+        
+        <field name="inherit_id" ref="stock_barcodes.view_stock_barcodes_read_picking_form" />
+        <field name="arch" type="xml">
+            
+            <xpath expr="//span[@t-esc='record.qty_done.raw_value']" position="attributes">
+                <attribute name="t-esc">Math.round(record.qty_done.raw_value * 1000) / 1000</attribute>
+            </xpath>
+            
+            <xpath expr="//span[@t-esc='record.product_uom_qty.raw_value']" position="attributes">
+                <attribute name="t-esc">Math.round(record.product_uom_qty.raw_value * 1000) / 1000</attribute>
+            </xpath>
+
+            <xpath expr="//span[@t-esc='record.qty_done_rest.raw_value']" position="attributes">
+                <attribute name="t-esc">Math.round(record.qty_done_rest.raw_value * 1000) / 1000</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_barcodes_option_group_form_inherit" model="ir.ui.view">
+        <field name="name">stock.barcodes.option.group.form.inherit</field>
+        <field name="model">stock.barcodes.option.group</field>
+        <field name="inherit_id" ref="stock_barcodes.view_stock_barcodes_option_group_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='auto_lot']" position="after">
+                <field name="ignore_lot_validation"/>
+            </xpath>
+
+            <xpath expr="//field[@name='allow_negative_quant']" position="after">
+                <field name="smart_qty_fill"/>
+                <field name="allow_over_receipt"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
